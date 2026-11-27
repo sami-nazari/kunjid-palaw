@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menu — Kunjid Palaw</title>
+  <meta name="description" content="The Kunjid Palaw menu: kunjid palaw, reshta palaw, lamb chainaki, kebabs, kebab plates with rice, and drinks.">
+  <meta name="theme-color" content="#0e0c0b">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lalezar&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/Advercase-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=62">
+</head>
+<body data-page="menu">
+  <script src="js/sprite.js?v=39"></script>
+  <script src="js/i18n.js?v=43"></script>
+  <header data-nav></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="h-display page-hero__title" data-i18n="mp.title">The <em>Menu</em></h1>
+      </div>
+    </section>
+
+    <div class="menu-bar">
+      <div class="wrap menu-bar__inner">
+        <nav class="cats" aria-label="Menu categories" data-cats></nav>
+        <label class="search">
+          <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i18n="mp.searchLabel">Search the menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="Search dishes…" data-i18n-ph="mp.search" data-search autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding-bottom:clamp(80px,10vw,140px)">
+      <div data-menu></div>
+      <div class="empty" data-empty hidden data-i18n="mp.empty"><b>Nothing matches that.</b>Try another word, or clear the filters.</div>
+    </div>
+  </main>
+
+  <footer data-footer></footer>
+
+  <!-- Dish view: full screen on phones, a side panel on wide screens -->
+  <div class="dish" data-dish role="dialog" aria-modal="true" aria-labelledby="dish-name">
+    <div class="dish__scrim" data-close></div>
+    <article class="dish__panel" data-dish-panel data-lenis-prevent>
+      <div class="dish__bar" data-dish-bar>
+        <button class="dish__btn" data-close aria-label="Back" data-i18n-label="mp.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+        </button>
+        <span class="dish__bar-title" data-dish-bar-title aria-hidden="true"></span>
+        <button class="dish__btn" data-share aria-label="Share this dish" data-i18n-label="dish.share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>
+        </button>
+      </div>
+      <div class="dish__hero" data-dish-hero></div>
+      <div class="dish__card">
+        <div class="dish__head">
+          <div>
+            <h2 id="dish-name" data-dish-name></h2>
+            <span class="dish__alt" data-dish-alt></span>
+          </div>
+          <span class="dish__price" data-dish-price></span>
+        </div>
+        <div class="dish__desc" data-dish-desc></div>
+        <button class="dish__more" data-more hidden data-i18n="dish.more">Read more</button>
+        <ul class="dish__meta" data-dish-meta></ul>
+        <section class="dish__sec" data-dish-plate-sec>
+          <h3 data-i18n="dish.plate">On the plate</h3>
+          <ul class="dish__plate" data-dish-plate></ul>
+        </section>
+        <section class="dish__sec" data-dish-allergen-sec>
+          <h3 data-i18n="dish.allergens">Allergens<sup>*</sup></h3>
+          <ul class="dish__chips" data-dish-allergens></ul>
+          <p class="dish__note" data-i18n="dish.allergenNote">*From the menu. Tell us about any allergy when you order.</p>
+        </section>
+        <section class="dish__sec" data-dish-pairs-sec>
+          <h3 data-i18n="dish.pairs">Goes well with</h3>
+          <div class="dish__pairs" data-dish-pairs></div>
+        </section>
+      </div>
+      <div class="dish__order">
+        <a class="lx-btn lx-btn--solid" data-call href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <span data-i18n="mp.order">Call to order</span>
+        </a>
+      </div>
+    </article>
+  </div>
+  <div class="dish-toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="js/menu-data.js?v=18"></script>
+  <script src="js/menu.js?v=25"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/site.js?v=46"></script>
+</body>
+</html>
